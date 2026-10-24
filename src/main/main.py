@@ -87,6 +87,7 @@ def write_user_analytics(csv_file_path):
     analyticData = cursor.execute("SELECT userId, AVG(endTime - startTime), COUNT(userId) FROM callLogs GROUP BY userId").fetchall()
     try:
         with open(csv_file_path, 'w') as file:
+            file.write("userId, avgDuration, numCalls\n")
             for userId, avgDuration, numCalls in analyticData:
                 file.write(f"{userId}, {avgDuration}, {numCalls}\n")
     except Exception as e:
@@ -99,6 +100,7 @@ def write_ordered_calls(csv_file_path):
     analyticData = cursor.execute("SELECT * FROM callLogs ORDER BY userId, startTime").fetchall()
     try:
         with open(csv_file_path, 'w') as file:
+            file.write("phoneNumber, startTime, endTime, direction, userId")
             for phoneNumber, startTime, endTime, direction, userId in analyticData:
                 file.write(f"{phoneNumber}, {startTime}, {endTime}, {direction}, {userId}\n")
     except Exception as e:

@@ -97,7 +97,7 @@ def write_user_analytics(csv_file_path):
 # This function will write the callLogs ordered by userId, then start time.
 # Then, write the ordered callLogs to orderedCalls.csv
 def write_ordered_calls(csv_file_path):
-    analyticData = cursor.execute(:"SELECT * FROM callLogs ORDER BY userId, startTime").fetchall()
+    analyticData = cursor.execute("SELECT * FROM callLogs ORDER BY userId, startTime").fetchall()
     try:
         with open(csv_file_path, 'a') as file:
             for phoneNumber, startTime, endTime, direction, userId in analyticData:

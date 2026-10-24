@@ -86,7 +86,7 @@ def load_and_clean_call_logs(file_path):
 def write_user_analytics(csv_file_path):
     analyticData = cursor.execute("SELECT userId, AVG(endTime - startTime), COUNT(userId) FROM callLogs GROUP BY userId").fetchall()
     try:
-        with open(csv_file_path, 'a') as file:
+        with open(csv_file_path, 'w') as file:
             file.write("userId, avgDuration, numCalls\n")
             for userId, avgDuration, numCalls in analyticData:
                 file.write(f"{userId}, {avgDuration}, {numCalls}\n")

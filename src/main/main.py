@@ -87,7 +87,7 @@ def write_user_analytics(csv_file_path):
     analyticData = cursor.execute("SELECT userId, AVG(endTime - startTime), COUNT(userId) FROM callLogs GROUP BY userId").fetchall()
     for metric in analyticData:
         try:
-            with open(csv_file_path, 'w') as file:
+            with open(csv_file_path, 'a') as file:
                 userId, avgDuration, numCalls = metric
                 file.write(f"{userId}, {avgDuration}, {numCalls}\n")
         except Exception as e:

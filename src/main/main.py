@@ -56,10 +56,10 @@ def load_and_clean_users(file_path):
    try:
        with open(file_path, 'r') as file:
         for line in file:
-            lineList = line.split(",")
+            lineList = line.strip().split(",")
             if(len(lineList) == 2 and '' not in lineList):
                 cursor.execute("INSERT INTO users(firstName, lastName) VALUES(?, ?)", (lineList[0], lineList[0]))
-    except FileNotFoundError:
+   except FileNotFoundError:
         print(f"File '{file_path}' not found.")
 
 
@@ -69,8 +69,8 @@ def load_and_clean_call_logs(file_path):
     try:
         with open(file_path, 'r') as file:
             for line in file:
-                lineList = line.split(",")
-                if(len(lineList) == 5 and not in lineList):
+                lineList = line.strip().split(",")
+                if(len(lineList) == 5 and '' not in lineList):
                     cursor.execute("INSERT INTO callLogs(phoneNumber, startTime, endTime, direction, userId) VALUES(?, ?, ?, ?, ?)", (lineList[0], lineList[1],  lineList[2], lineList[3], lineList[4]))
     except FileNotFoundError:
         print(f"File '{file_path}' not found.")

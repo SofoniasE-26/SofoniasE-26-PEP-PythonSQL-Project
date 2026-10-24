@@ -89,7 +89,7 @@ def write_user_analytics(csv_file_path):
         try:
             with open(csv_file_path, 'w') as file:
                 userId, avgDuration, numCalls = metric
-                file.write(f"{userId}, {avgDuration}, {numCalls}")
+                file.write(f"{userId}, {avgDuration}, {numCalls}\n")
         except Exception as e:
             print(f"Error writing to file '{csv_file_path}': {e}")
 

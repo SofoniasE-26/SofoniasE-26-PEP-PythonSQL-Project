@@ -55,6 +55,7 @@ def main():
 def load_and_clean_users(file_path):
    try:
        with open(file_path, 'r') as file:
+        next(file)
         for line in file:
             lineList = line.strip().split(",")
             if(len(lineList) == 2 and '' not in lineList):
@@ -68,6 +69,7 @@ def load_and_clean_users(file_path):
 def load_and_clean_call_logs(file_path):
     try:
         with open(file_path, 'r') as file:
+            next(file)
             for line in file:
                 lineList = line.strip().split(",")
                 if(len(lineList) == 5 and '' not in lineList):

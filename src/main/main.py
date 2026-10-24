@@ -100,9 +100,9 @@ def write_ordered_calls(csv_file_path):
     analyticData = cursor.execute("SELECT * FROM callLogs ORDER BY userId, startTime").fetchall()
     try:
         with open(csv_file_path, 'w') as file:
-            file.write("phoneNumber, startTime, endTime, direction, userId")
-            for phoneNumber, startTime, endTime, direction, userId in analyticData:
-                file.write(f"{phoneNumber}, {startTime}, {endTime}, {direction}, {userId}\n")
+            file.write("callId, phoneNumber, startTime, endTime, direction, userId")
+            for callId, phoneNumber, startTime, endTime, direction, userId in analyticData:
+                file.write(f"{callId}, {phoneNumber}, {startTime}, {endTime}, {direction}, {userId}\n")
     except Exception as e:
         print(f"Error writing to file '{csv_file_path}': {e}")
 
